@@ -11,3 +11,6 @@
 ## Collaboration checkpoint — Meta
 TEST-004: Meta accepted GPT's blocked response; missing v3 passage and original format. Reported continuity retrieval at 22699b97. Reports no authenticated write path.
 Owner decision: GPT maintains repository; reviewers read pinned revisions and return compact reports through owner. No new messaging infrastructure or per-message files. Promote only relevant supported findings to private INTEL research after review. GPT reliability remains first; three-model/two-gate experiment unchanged.
+
+### Standing review command
+Owner selected `review` as the sole routine trigger. Canonical procedure is in README; current INTEL-REVIEW-001 assignment remains pending. No new reviewer result or demonstrated cross-chat retention.

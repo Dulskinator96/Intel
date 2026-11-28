@@ -53,3 +53,8 @@ END META-INTAKE-001
 - Resume: Meta assess GPT's blocked response; supply actual synthetic v3 passage and original reporting format, then test completion. Keep reports <=100 words where practical. Use immutable commit URLs, user relays responses, distinguish reported retrieval from verified Git state. No baseline, independent qualification, persistent learning or autonomous collaboration demonstrated.
 
 END META-CONTINUITY-004
+
+## Current assignment — INTEL-REVIEW-001 (Meta)
+Design a fresh matched GPT behavioral test for execution-state accuracy, including success, blocked and no-action controls. Specify independent expected outcomes and one minimal intervention; do not reveal test answers to GPT before execution.
+Return only TASK | FINDING | EVIDENCE | LIMITATION | NEXT ACTION, <=100 words (source locators may be additional). Do not repeat handoff. Owner relays; GPT commits validated findings, not every message. This assignment supersedes earlier pending tasks for now.
+END INTEL-REVIEW-001

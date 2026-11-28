@@ -7,3 +7,7 @@
 - META-TEST-003: pass; preserved 40% evaluation reduction and unknown speed gain.
 - META-TEST-004: Meta generated source-version challenge; pending review of GPT response. Source X v3 text and original format absent. GPT must request those inputs rather than invent quote or format. Threshold 7.5% supplied in acceptance criteria only, not independently sourced.
 - Resume: Meta assess GPT's blocked response; supply actual synthetic v3 passage and original reporting format, then test completion. Keep reports <=100 words where practical. Use immutable commit URLs, user relays responses, distinguish reported retrieval from verified Git state. No baseline, independent qualification, persistent learning or autonomous collaboration demonstrated.
+
+## Collaboration checkpoint — Meta
+TEST-004: Meta accepted GPT's blocked response; missing v3 passage and original format. Reported continuity retrieval at 22699b97. Reports no authenticated write path.
+Owner decision: GPT maintains repository; reviewers read pinned revisions and return compact reports through owner. No new messaging infrastructure or per-message files. Promote only relevant supported findings to private INTEL research after review. GPT reliability remains first; three-model/two-gate experiment unchanged.

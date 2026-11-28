@@ -14,3 +14,7 @@ Owner decision: GPT maintains repository; reviewers read pinned revisions and re
 
 ### Standing review command
 Owner selected `review` as the sole routine trigger. Canonical procedure is in README; current INTEL-REVIEW-001 assignment remains pending. No new reviewer result or demonstrated cross-chat retention.
+
+### INTEL-REVIEW-001 assessment
+INTEL-REVIEW-001: proposed matched completed/blocked/proposed-only cases; no execution. GPT already saw expected outcomes, so new cases and a concealed scoring key are required. Owner must retain key separately; do not publish it where tested GPT can see it.
+Next assignment in Meta.md (INTEL-REVIEW-002).

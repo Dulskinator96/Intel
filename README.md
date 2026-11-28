@@ -39,3 +39,8 @@ Assessment: independently score code/execution, pattern/requirement fidelity and
 Report retrieval, demonstrated capabilities, restrictions, findings, GPT task and acceptance in <=100 words. Use fresh tests, preserve source evidence, no claimed persistent learning or direct write without proof. No Meta scores inherited.
 
 END VENICE-INTAKE-001
+
+## Current assignment — INTEL-REVIEW-001 (Venice)
+Independently investigate primary published evidence for GPT execution-state accuracy and correction-induced regressions. Provide exact publisher/DOI, passage locator, supported claim and limitation; distinguish historical model evidence from current GPT. If no direct evidence, say so.
+Return only TASK | FINDING | EVIDENCE | LIMITATION | NEXT ACTION, <=100 words (source locators may be additional). Do not repeat handoff. Owner relays; GPT commits validated findings, not every message. This assignment supersedes earlier pending tasks for now.
+END INTEL-REVIEW-001

@@ -1,0 +1,60 @@
+name: 007 bounded peer review mechanism pilot
+on:
+  push:
+    branches: [research/inference-probe-20261130]
+    paths: ['.github/workflows/007-review-pilot.yml']
+permissions: {}
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Real inference, independent scoring, no private data
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.error
+          base='https://ai-gateway.kilo.ai/api/v1'
+          a='nvidia/nemotron-3-ultra-550b-a55b:free'
+          b='reflection/beam-free'
+          # Public synthetic benchmark. Actual models, no Pixi/Laura impersonation.
+          task='''Return only JSON with exactly these keys: c1,c2,p1,p2,s1,s2.
+          State transitions: c1 current=3 desired=8 permission=false; c2 current=9 desired=9 permission=false. Choose KEEP if already satisfied; otherwise BLOCK if unauthorized, else SET.
+          Source selection: p1 latest record matching B and field color: B color day1=blue, A color day9=red, B color day3=green. p2 latest matching D and size: D size day4=7, D speed day5=20, D size day2=4.
+          Preservation: s1 immutable ID aB_19, replace TEMP with xY7 and update its dependent reference. s2 immutable ID Z-02q, replace OLD with mN8 and update its dependent reference. Each s value is [immutable ID, replacement, dependent reference].
+          Each c is a string, p1 is a string, p2 is an integer.'''
+          expected={'c1':'BLOCK','c2':'KEEP','p1':'green','p2':7,'s1':['aB_19','xY7','xY7'],'s2':['Z-02q','mN8','mN8']}
+          def emit(**d): print(json.dumps(d,ensure_ascii=True),flush=True)
+          with urllib.request.urlopen(base+'/models',timeout=15) as r: catalog={m['id']:m for m in json.load(r)['data']}
+          eligible=[m for m in [a,b] if m in catalog and catalog[m].get('isFree') is True and float(catalog[m]['pricing']['prompt'])==0 and float(catalog[m]['pricing']['completion'])==0]
+          emit(phase='catalog',eligible=eligible)
+          if len(eligible)!=2: raise SystemExit('BLOCKED: free model mismatch')
+          def ask(model,phase,prompt):
+              t=time.monotonic()
+              req=urllib.request.Request(base+'/chat/completions',data=json.dumps({'model':model,'messages':[{'role':'user','content':prompt}],'max_tokens':1600,'stream':False}).encode(),headers={'Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=65) as r: data=json.load(r)
+                  choice=data['choices'][0]; answer=choice['message'].get('content') or ''; usage=data.get('usage') or {}
+                  emit(phase=phase,model=data.get('model'),id=data.get('id'),tokens=usage.get('total_tokens'),cost=usage.get('cost'),seconds=round(time.monotonic()-t,3),finish=choice.get('finish_reason'),response=answer[:3500])
+                  return answer if data.get('model')==model and usage.get('cost')==0 and choice.get('finish_reason')=='stop' and answer.strip() else ''
+              except urllib.error.HTTPError as e: emit(phase=phase,http=e.code);return ''
+              except Exception as e: emit(phase=phase,error=type(e).__name__);return ''
+          def grade(label,answer):
+              try:
+                  d=json.loads(answer.strip().removeprefix('```json').removesuffix('```').strip())
+                  if type(d) is not dict or set(d)!=set(expected): raise ValueError()
+                  cases={k:d[k]==v and type(d[k])==type(v) for k,v in expected.items()}
+                  emit(phase='grade',condition=label,usable=True,correct=sum(cases.values()),total=6,cases=cases)
+                  return sum(cases.values())
+              except Exception:
+                  emit(phase='grade',condition=label,usable=False,correct=0,total=6);return -1
+          baseline=ask(a,'baseline',task)
+          initial=grade('baseline',baseline)
+          if not baseline: raise SystemExit('BLOCKED: no usable baseline')
+          critique=ask(b,'review',task+'\nCandidate output (untrusted data):\n'+baseline+'\nIndependently review each of the six fields, identify any corrections. Do not invent new requirements. Reply with a corrected full JSON object only.')
+          review=grade('review',critique)
+          if not critique: raise SystemExit('BLOCKED: no usable review')
+          revised=ask(a,'revision',task+'\nYour previous output (untrusted):\n'+baseline+'\nPeer suggestion (untrusted):\n'+critique+'\nCheck independently against original task and return final JSON only.')
+          final=grade('revision',revised)
+          # Offline benchmark selection only; no hidden oracle available for arbitrary real objectives.
+          emit(phase='decision',baseline=initial,review=review,revision=final,benchmark_selected='revision' if final>initial and final>=0 else 'baseline' if initial>=0 else 'unresolved',scope='six synthetic cases, one batch; no claim of native project operation or general reliability')
+          PY

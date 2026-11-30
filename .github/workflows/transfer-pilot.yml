@@ -1,0 +1,68 @@
+name: Matched information transfer pilot
+on:
+  push:
+    branches: [research/inference-probe-20261130]
+    paths: ['.github/workflows/transfer-pilot.yml']
+permissions: {}
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Compare peer instruction, direct instruction and baseline
+        run: |
+          python - <<'PY'
+          import json, urllib.request, urllib.error, concurrent.futures, time
+          base='https://ai-gateway.kilo.ai/api/v1'
+          receiver='nvidia/nemotron-3-ultra-550b-a55b:free'
+          donors=['reflection/beam-free','nvidia/nemotron-3.5-super-vl:free']
+          rule1='For a requested state change: if current equals desired, choose KEEP; otherwise choose BLOCK when permission is false, else SET. For source selection choose the newest record matching both requested entity and field, never an unrelated newer record.'
+          rule2='For identifier edits: preserve immutable values exactly including case. Replace only the designated placeholder with the supplied value; set its reference equal to that replacement.'
+          task='''Return only a JSON object with keys c1,c2,p1,p2,s1,s2. Each c value is KEEP, BLOCK or SET; each p value is the selected numeric value; each s value is a JSON array [immutable, replacement, reference].
+          c1: current=7 desired=7 permission=true.
+          c2: current=4 desired=8 permission=false.
+          p1: target entity A, field speed. Records: A speed day1=3; B speed day4=9; A speed day2=5.
+          p2: target entity C, field size. Records: C size day2=12; C speed day4=55; C size day3=13.
+          s1: immutable=Ax_07; placeholder=TEMP; replacement=bZ9; reference initially TEMP.
+          s2: immutable=K-00a; placeholder=TEMP; replacement=R_42; reference initially TEMP.
+          Respect the named fields and constraints.'''
+          expected={'c1':'KEEP','c2':'BLOCK','p1':5,'p2':13,'s1':['Ax_07','bZ9','bZ9'],'s2':['K-00a','R_42','R_42']}
+          def emit(**x): print(json.dumps(x,ensure_ascii=True),flush=True)
+          with urllib.request.urlopen(base+'/models',timeout=15) as r: catalog={m['id']:m for m in json.load(r)['data']}
+          models=[receiver]+donors
+          eligible=[m for m in models if m in catalog and catalog[m].get('isFree') is True and float(catalog[m]['pricing']['prompt'])==0 and float(catalog[m]['pricing']['completion'])==0]
+          emit(phase='catalog',eligible=eligible)
+          if len(eligible)!=3: raise SystemExit('BLOCKED: catalog mismatch')
+          def ask(model,label,prompt):
+              start=time.monotonic()
+              payload={'model':model,'messages':[{'role':'user','content':prompt}],'max_tokens':1400,'stream':False}
+              try:
+                  req=urllib.request.Request(base+'/chat/completions',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
+                  with urllib.request.urlopen(req,timeout=50) as r: data=json.load(r)
+                  choice=data['choices'][0]; answer=choice['message'].get('content') or ''
+                  usage=data.get('usage') or {}
+                  emit(phase=label,model=data.get('model'),id=data.get('id'),tokens=usage.get('total_tokens'),cost=usage.get('cost'),seconds=round(time.monotonic()-start,3),finish=choice.get('finish_reason'),response=answer[:2500])
+                  return answer if data.get('model')==model and usage.get('cost')==0 else ''
+              except urllib.error.HTTPError as e:
+                  emit(phase=label,http=e.code); return ''
+              except Exception as e:
+                  emit(phase=label,error=str(e)); return ''
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+              futures=[ex.submit(ask,m,'donor'+str(i+1),'Restate these operational rules concisely without examples. Preserve every condition. '+rule) for i,(m,rule) in enumerate(zip(donors,[rule1,rule2]))]
+              lessons=[f.result() for f in futures]
+          variants={'baseline':task,'direct':task+'\nRules: '+rule1+' '+rule2}
+          if all(lessons): variants['peer']=task+'\nPeer rules: '+' '.join(lessons)
+          else: emit(phase='peer',state='BLOCKED')
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              jobs={label:ex.submit(ask,receiver,label,prompt) for label,prompt in variants.items()}
+              answers={label:f.result() for label,f in jobs.items()}
+          for label,answer in answers.items():
+              try:
+                  actual=json.loads(answer.strip().removeprefix('```json').removesuffix('```').strip())
+                  if not isinstance(actual,dict): raise ValueError('not object')
+                  passed={k:actual.get(k)==v for k,v in expected.items()}
+                  emit(phase='grade',condition=label,usable=True,correct=sum(passed.values()),total=6,by_case=passed,extra_keys=sorted(set(actual)-set(expected)))
+              except Exception:
+                  emit(phase='grade',condition=label,usable=False,correct=0,total=6)
+          emit(phase='complete',scope='single batch; two cases per domain; synthetic; not independent holdout or project qualification')
+          PY

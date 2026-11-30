@@ -15,7 +15,7 @@ jobs:
           python3 - <<'PY'
           import concurrent.futures, json, re, time, urllib.request, urllib.error, sqlite3
           BASE = 'https://ai-gateway.kilo.ai/api/v1'
-          MODELS = ['baidu/ernie-5.5-flash-preview:free', 'nvidia/nemotron-3-ultra-550b-a55b:free', 'reflection/beam-free']
+          MODELS = ['reflection/beam-free', 'nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-super-vl:free']
           def emit(**d):
               print(json.dumps(d, ensure_ascii=True), flush=True)
           try:
@@ -39,7 +39,7 @@ jobs:
                   choice=data['choices'][0]
                   content=choice['message'].get('content') or ''
                   emit(phase=phase, requested_model=model, returned_model=data.get('model'), response_id=data.get('id'), status=status, elapsed_s=round(time.monotonic()-t,3), usage=data.get('usage'), finish_reason=choice.get('finish_reason'), response=content[:2000])
-                  return content if content.strip() else None
+                  return content if content.strip() and data.get('model') == model else None
               except urllib.error.HTTPError as e:
                   emit(phase=phase, model=model, http_status=e.code, error=e.read(1000).decode(errors='replace'), elapsed_s=round(time.monotonic()-t,3))
               except Exception as e:

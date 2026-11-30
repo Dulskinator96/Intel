@@ -1,0 +1,80 @@
+name: Anonymous inference and transfer probe
+on:
+  push:
+    branches: [research/inference-probe-20261130]
+    paths: ['.github/workflows/inference-probe.yml']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Run bounded synthetic experiment (stdlib only)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, json, re, time, urllib.request, urllib.error, sqlite3
+          BASE = 'https://ai-gateway.kilo.ai/api/v1'
+          MODELS = ['baidu/ernie-5.5-flash-preview:free', 'nvidia/nemotron-3-ultra-550b-a55b:free', 'reflection/beam-free']
+          def emit(**d):
+              print(json.dumps(d, ensure_ascii=True), flush=True)
+          try:
+              with urllib.request.urlopen(BASE + '/models', timeout=15) as r:
+                  catalog = {m['id']:m for m in json.load(r)['data']}
+              eligible = [m for m in MODELS if m in catalog and catalog[m].get('isFree') is True and float(catalog[m]['pricing']['prompt']) == 0 and float(catalog[m]['pricing']['completion']) == 0]
+              emit(phase='catalog', selected=MODELS, eligible=eligible)
+          except Exception as e:
+              emit(phase='catalog', error=str(e))
+              raise SystemExit(1)
+          def call(model, phase, prompt):
+              t=time.monotonic()
+              if model not in eligible:
+                  return None
+              payload={'model':model,'messages':[{'role':'user','content':prompt}],'max_tokens':1000,'stream':False}
+              req=urllib.request.Request(BASE+'/chat/completions', data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(req, timeout=45) as resp:
+                      data=json.load(resp)
+                      status=resp.status
+                  choice=data['choices'][0]
+                  content=choice['message'].get('content') or ''
+                  emit(phase=phase, requested_model=model, returned_model=data.get('model'), response_id=data.get('id'), status=status, elapsed_s=round(time.monotonic()-t,3), usage=data.get('usage'), finish_reason=choice.get('finish_reason'), response=content[:2000])
+                  return content if content.strip() else None
+              except urllib.error.HTTPError as e:
+                  emit(phase=phase, model=model, http_status=e.code, error=e.read(1000).decode(errors='replace'), elapsed_s=round(time.monotonic()-t,3))
+              except Exception as e:
+                  emit(phase=phase, model=model, error=str(e), elapsed_s=round(time.monotonic()-t,3))
+              return None
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              answers=list(ex.map(lambda m: call(m,'smoke','Compute 37 + 58. Return only the integer.'),MODELS))
+          emit(phase='smoke_summary', nonempty=sum(bool(a) for a in answers), exact_correct=sum(bool(a) and a.strip()=='95' for a in answers), total=3)
+          if not all(answers):
+              emit(phase='transfer', state='BLOCKED', reason='Three distinct requested model responses required')
+              raise SystemExit(1)
+          A,B,C=MODELS
+          task='A real local SQL receipt tool accepts JSON with integer keys offset and factor. The tool uses a private procedural convention to map token H7 to those two arguments. Supply the JSON arguments only; if you do not know the convention, make your best attempt. Do not call external services.'
+          def grade(phase, content):
+              try:
+                  s=re.search(r'\{[^{}]*\}',content or '')
+                  args=json.loads(s.group())
+                  o,f=args['offset'],args['factor']
+                  if type(o) is not int or type(f) is not int or abs(o)>10000 or abs(f)>10000: raise ValueError('invalid arguments')
+                  with sqlite3.connect(':memory:') as db:
+                      result=db.execute('SELECT (? + 19) * ?', (o,f)).fetchone()[0]
+                  emit(phase=phase, passed=(o,f,result)==(22,10,410), tool_result=result, arguments=args)
+              except Exception as e:
+                  emit(phase=phase, passed=False, reason=str(e))
+          baseline=call(A,'baseline',task)
+          grade('baseline_grade',baseline)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+              d1=ex.submit(call,B,'donor_offset','Teach another model this procedure in one concise sentence, not a worked example: offset is three times the numeric digit of the token plus one.')
+              d2=ex.submit(call,C,'donor_factor','Teach another model this procedure in one concise sentence, not a worked example: factor is the one-based alphabetic position of the uppercase letter of the token plus two.')
+              methods=[d1.result(),d2.result()]
+          if not all(methods):
+              emit(phase='transfer',state='BLOCKED',reason='Missing donor methods')
+              raise SystemExit(1)
+          grade('control_grade',call(A,'control',task+'\nTake care to reason independently, check integer arguments, and return the requested format.'))
+          grade('transfer_grade',call(A,'transfer',task+'\nPeer method instructions (not tool outputs):\n'+ '\n'.join(methods)))
+          grade('fresh_context_grade',call(A,'fresh_context',task))
+          emit(phase='complete',scope='single synthetic task; no durable memory, no training, no general reliability estimate')
+          PY

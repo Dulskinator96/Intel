@@ -16,3 +16,6 @@ Next assignment in Venice.md (INTEL-REVIEW-002).
 
 ## 2026-12-03 — MANIFEST-VENICE-001
 Historical anonymous GET access is reported, not independently witnessed; fresh challenge pending. Prior abstract-level research and scrape limits preserved. GPT has inspected and verified this repository branch and updated the handoff; no Venice response yet. New assignment covers structural insight, reusable mechanisms, perspective verification and completion economics through bounded progressive packets. Owner relay remains required; no private project material or API credentials added. No model inference, direct transport, permission changes or product completion measured by this update.
+
+### Owner-confirmed transport boundary — 2026-12-03
+Venice AI does not have repository writing access. Keep its role read-only: GPT maintains the public-safe Venice handoff; Venice returns research in chat; owner relays the response; GPT verifies and records accepted findings and prepares the next assignment. No write probe, credential request, permission expansion or automatic two-way connection. Fresh retrieval remains to be confirmed for MANIFEST-VENICE-001.

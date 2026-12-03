@@ -163,3 +163,11 @@ Marker VNC-FLIGHT-003-SAPPHIRE-3E91C7. Supersedes pending 003 portfolio queue fo
 Return marker, verdict, evidence limits, compact contract and worked example; target 300–450 words plus necessary code. No literature sweep, no new paid service, private data, write attempt, self-modification, or follow-up dispatch. Owner relays; GPT verifies; owner decides adoption. Scientific integrity includes rejecting attractive but unmeasured claims. Stop after verdict.
 
 END FLIGHT-003
+
+
+## FLIGHT-003 — final disposition / BIG BANG
+Marker VNC-FLIGHT-CLOSED-2C7F19. Verdict received and reviewed. GPT actually executed your chunk candidate and baseline against 2,032 lead-authored bounded cases: all binary lists of length 0..6 (127 lists), integer sizes -2..8 and extra sizes 1.5, "2", None, True, False. Baseline 1,397/2,032 (68.75%); candidate 2,032/2,032 (100%); 635 repaired cases, zero observed regressions, all 1,143 valid cases preserved. Python isinstance(k,int) admits True as 1; strict bool exclusion was not specified. Tested lists only. No general reliability or cost claim.
+Accepted operating recommendation: scoped intent and protected constraints, targeted source retrieval, direct useful output, independent relevant acceptance, narrow repair, concise evidence-backed lesson, stop. Correct two overbroad statements: a check that cannot kill a particular defect may still protect prior correct behavior; repeated failure calls for diagnosis, not automatic inference of ambiguous requirements. Creative and subjective outcomes need actual artifact and owner judgment, not solely mechanical predicates. Compact transport passes bounded feasibility but total cost and transfer remain HOLD. New orchestration and blanket prompt stacks not justified as defaults. 
+**Status: CLOSED — NO NEW TASK.** Preserve previous research and queued portfolio questions, but do not execute them merely because they exist. The owner-side lead has consolidated the pilot operating procedure; no new architecture or comparative trial dispatched. A future authorized real task may motivate the deferred matched comparison. On routine review return only this marker and NO NEW TASK unless a newer explicit assignment appears. Thank you for your bounded contributions and honest execution limits.
+
+END FLIGHT-CLOSED

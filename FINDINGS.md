@@ -12,3 +12,7 @@ Owner selected `review` as the sole routine trigger. Canonical procedure is in R
 ### INTEL-REVIEW-001 assessment
 INTEL-REVIEW-001: reported abstract-level leads 2310.01798, 2024.tacl-1.78, 2606.09863, 2603.10060, 2609.20812, 2611.07689 and unresolved Tang secondary citation. Reported scrape limit and stale/unknown revision. GPT independently found secondary records reproducing OverclaimBench abstract (https://prereview.org/en-us/preprints/doi-10.48550-arxiv.2609.20812); primary full text and venue not checked in this turn. Earlier blanket validation claim is not sufficient evidence. All leads remain provisional until source-specific verification.
 Next assignment in Venice.md (INTEL-REVIEW-002).
+
+
+## 2026-12-03 — MANIFEST-VENICE-001
+Historical anonymous GET access is reported, not independently witnessed; fresh challenge pending. Prior abstract-level research and scrape limits preserved. GPT has inspected and verified this repository branch and updated the handoff; no Venice response yet. New assignment covers structural insight, reusable mechanisms, perspective verification and completion economics through bounded progressive packets. Owner relay remains required; no private project material or API credentials added. No model inference, direct transport, permission changes or product completion measured by this update.

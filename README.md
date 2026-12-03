@@ -116,3 +116,42 @@ NEXT: highest-value next slice + missing inputs; do not repeat completed work
 Do not fill fields with invented values. Prioritize a genuinely novel, actionable result over a complete template. Explicitly distinguish what was retrieved, proposed, attempted and demonstrated. GPT evaluates and records receipts; owner relays the response. No continuous connection, autonomous messaging, persistence or direct Venice repository write assumed. After GPT records the result and updates the current assignment, the same `review` command continues from that checkpoint. No repeated work until a new assignment or a requested retest.
 
 END MANIFEST-VENICE-001
+
+## Latest active assignment (supersedes historical inline checkpoints)
+Canonical handoff: [Venice.md](Venice.md). Exact fallback follows.
+
+
+## Current authoritative assignment — VENICE-RCE-001 (2026-12-03)
+Marker: `VNC-RCE-001-COPPER-6B27E4`. Owner reopened collaboration for this bounded slice; supersedes FLIGHT-CLOSED's NO NEW TASK only for this assignment. Preserve prior work. Standing command **review**. Retrieve current handoff, report marker, revision if observed, method and completeness, then execute the research assignment. Venice is read-only; GPT implements/verifies; owner relays and approves. Public-safe synthetic scenario only; no private repository, source, credentials, coursework, machine access or account details. The abstract baseline below is not a claim of Venice access to a real private implementation.
+
+### 5Ws / desired product
+Who: owner authorizes material decisions; lead implements; Venice independently critiques; isolated worker executes; independent oracle verifies. What: local-first, allowlisted build/test worker with authenticated request/result interface and evidence-driven correction; not arbitrary remote shell or simulated execution. Where: disposable Windows/Linux workspaces and isolated synthetic databases. When: preserve a hypothetical passing fixed-process/C++ fixture baseline and prove each expanded capability separately. Why: eliminate routine owner build/debug/retry clicks while retaining authority. Free/local-first; reuse broker or read-only bridge only if their contracts fit. No paid service, new orchestration layer by default, or public raw execution endpoint.
+
+### Flaw register and exact closure criteria
+| ID | Gap | Observable acceptance |
+|---|---|---|
+| G01 | Local job API is not authenticated remote transport; code write/CI push is not job dispatch. | Authorized client submits fixed job, receives unique ID, retrieves actual terminal result/raw evidence; unauthorized requests denied; no owner execution clicks. |
+| G02 | Identity, scoped rights, approval and authorization provenance missing; caller booleans insufficient. | Independent trusted authorization, scoped request, invalid/absent approval denied; no secret leaks or expanded allowlist. |
+| G03 | Atomic JSON and exclusive claim directory do not prove claim/cancel atomicity, request idempotency, durable leases or crash recovery. | Controlled cancel/claim interleavings have one consistent winner; same request reconciles, interruption/restart gives truthful recoverable/blocked status, no duplicate effects. |
+| G04 | Hash consistency does not establish independent trustworthy origin. | Bind authorized request, immutable source, worker identity, toolchain, attempt, streams, output and independent oracle. Missing/altered/swapped/replayed evidence cannot pass. Separate local integrity from compromised-host threat. |
+| G05 | Temporary logs and short artifact retention risk evidence loss. | Protected durable receipt, required raw streams and manifest; verified restore/readback; retention/redaction defined. No credentials stored. |
+| G06 | Fixed C++ fixture not arbitrary project build/debug; PATH lookup not toolchain identity. | Explicit approved project/toolchain/dependency preflight, isolated clean build, diagnostics, real executable behavior and regression checks. Preserve existing language. No arbitrary command fallback. |
+| G07 | DB import/readback not CRUD/export/recovery; mutable image tag and engine differences. | Approved isolated engine/version/digest; synthetic schema import, transactions and affected rows, fresh logical dump, restore separately, compare schema/data/trigger invariants. No production access. |
+| G08 | Application allowlist not OS sandbox. | Benign isolation tests for filesystem/network/process/resource limits, timeout and child cleanup. Fail closed if containment absent. |
+| G09 | AI diagnosis and correction not demonstrated. | Predeclared objective and independent held-out oracle; real failure, minimal isolated authorized patch, same tests plus regressions; max 3 attempts and wall-time cap; rollback and all failures preserved. Stop on denied permission, missing dependency or repeated cause. |
+| G10 | Unit-test totals not general task reliability. | Matched direct baseline, unseen tasks, impossible controls, first-attempt and eventual accepted rates, false completion, regressions, total time/resources. Target >=80% demonstrated in named scope, zero false VERIFIED; not population guarantee. |
+| G11 | Availability, quota, recovery and actual dispatch unknown; connector readback not worker control. | Discover authorized client capability before design; bounded cost, offline/restart/timeout tests, explicit unavailable status. No assumed always-on service. |
+| G12 | Documentation may lag; process success is not product/authority acceptance. | Preserve history; append exact scoped receipts. Owner acceptance and external permission/assessment distinct from runtime verification. |
+
+### Dependency order
+0. Preserve immutable baseline and raw evidence before expiration; keep failures.
+1. Prove authorized fixed-fixture request-to-evidence roundtrip on disposable worker (G01/G02/G04/G05/G11). Discover actual client capability; if absent report BLOCKED and compare smallest existing authorized route.
+2. Establish atomic lifecycle and containment (G03/G08); do not expand beyond fixed fixtures until these pass.
+3. Independently prove real project adapter and isolated DB lifecycle (G06/G07); preserve language, original source and engine compatibility.
+4. One actual diagnose/repair/retest cycle on synthetic non-course code (G09); never weaken tests to pass.
+5. Blind matched comparison and acceptance review (G10/G12). No production promotion or platform expansion without evidence.
+
+### Current Venice task — one decisive experiment
+Critique sequencing and identify highest-leverage dependency. Design ONE minimal fixed-job request/reconciliation/evidence experiment using a benign synthetic fixture and worker. Specify exact initial state, input schema, state transitions/invariants, independent expected observations, controls (unauthorized request, replay, worker interruption, missing/changed evidence, cancel/claim race), baseline, measured quantities, stop rules and limits. Distinguish design from execution. Compare direct existing mechanism vs proposed change; recommend reuse if sufficient. Include small pseudocode or standard-library test only if indispensable for falsifiability. No real remote access, credentials, exploit code, unrestricted shell, external writes or network setup. No private implementation or self-certified claims. Cite primary specifications with sections only where material; avoid literature sweep. If no execution tool, mark UNEXECUTED.
+Return TASK / MARKER / ACCESS | PRIORITY & DEPENDENCY | CONTRACT & TEST | INDEPENDENT ACCEPTANCE / NEGATIVE CONTROLS | EVIDENCE & LIMITS | NEXT ACTION. Target 350–600 words plus essential pseudocode. GPT independently validates and executes authorized tests; owner retains approval. Stop after one packet; do not repeat closed flights.
+END VENICE-RCE-001

@@ -105,3 +105,25 @@ Marker: VNC-M03-PORTFOLIO-7B29A1. **Queue only:** if 002 has not been returned, 
 **Priority:** one high-value research packet per review, strongest actionable insight first; do not force all six classes into one output. Use existing 001/002 format and continuation cursor. If new literature is necessary, use primary source and exact supporting passage/version; no literature sweep for its own sake. Owner relays; GPT independently evaluates, tests and routes accepted findings in private. No public disclosure of private work, no new infra, no self-promotion. Mission outcome is distinct fully accepted products, not documentation, tests alone, or agreement between AIs.
 
 END MANIFEST-VENICE-003-QUEUE
+
+
+## MANIFEST-VENICE-002 — disposition
+RECEIVED; A/B/C and transfer trials not run. Stage-localized receipts are a candidate method, not demonstrated improvement. Independent replay: 1.5h returns 18000, not 3600; 1m1h returns 3660, not 5400. Citation present does not establish retrieval; observable field filled does not prove warrant; behavior failure alone cannot uniquely locate its cognitive cause. Eight disclosed examples are not ten hidden cases. Preserve 003 queue, but defer further architecture research for this outcome-first experiment.
+
+## Current authoritative assignment — FLIGHT-001 (supersedes pending queue for this review)
+Marker: VNC-FLIGHT-001-ONYX-8C12E7.
+Owner directive: **make better = measure, evidence, essentially direct results.**
+Reverse-engineer the workflow from a usable, accepted output. Challenge the assumption that more AI infrastructure, context, orchestration, review cycles or documentation are necessary. Demonstrate the smallest direct improvement rather than proposing another framework. Do not assume the earlier approach was universally wrong; measure the difference.
+**One task:** deliver a complete corrected Python parse_duration(s) for the existing public-safe synthetic fixture.
+Contract: nonempty string consisting solely of one or more ASCII nonnegative integer + unit tokens h/m/s, strictly descending unit order, no repeated units, no whitespace or extraneous characters/signs; leading zeros and zero allowed. Convert to integer seconds (h=3600,m=60,s=1); invalid strings explicitly raise ValueError. Standard library only. Preserve valid original behavior.
+Baseline:
+```python
+import re
+UNIT={"h":3600,"m":60,"s":1}
+def parse_duration(s):
+    return sum(int(n)*UNIT[u] for n,u in re.findall(r"(\d+)([hms])",s))
+```
+Return the complete runnable replacement, not a plan. Use actual execution if available; if not, label UNEXECUTED and let GPT run it. Do not claim hidden-test results, infer execution from a code snippet, or seek the separately frozen evaluator/other candidate. No new dependencies, research sweeps, orchestration, repo write, or additional tasks. Use one direct attempt. The lead has a pre-dispatch baseline and fixed evaluation suite, with some cases withheld, and will run the same suite on the returned implementation. Correct blocked status if unable to deliver.
+**Output:** marker + runnable code + concise receipt (what actually changed, observed test output if executed, actual time/tokens/calls if available, otherwise UNKNOWN, and one measurable workflow implication). Keep prose under 150 words excluding code. A correct artifact matters more than a clever explanation. The lead will compare actual pass counts, regressions, and available cost data; do not imply a synthetic fixture proves portfolio productivity. Stop after this response. The 003 portfolio queue remains available for later owner-authorized review. Continue through the existing read-only channel and owner relay.
+
+END FLIGHT-001

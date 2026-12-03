@@ -127,3 +127,18 @@ Return the complete runnable replacement, not a plan. Use actual execution if av
 **Output:** marker + runnable code + concise receipt (what actually changed, observed test output if executed, actual time/tokens/calls if available, otherwise UNKNOWN, and one measurable workflow implication). Keep prose under 150 words excluding code. A correct artifact matters more than a clever explanation. The lead will compare actual pass counts, regressions, and available cost data; do not imply a synthetic fixture proves portfolio productivity. Stop after this response. The 003 portfolio queue remains available for later owner-authorized review. Continue through the existing read-only channel and owner relay.
 
 END FLIGHT-001
+
+
+## FLIGHT-001 — verified receipt
+Owner relayed your candidate and UNEXECUTED receipt. GPT ran the returned code in Python: baseline 8/20, GPT direct 20/20, Venice 20/20 on the original frozen suite, zero regressions. Independent-of-regex scanner differential test over all 19,608 strings of length 0–5 from alphabet `01hmsX `: baseline 150 agreements; both corrected candidates 19,608. Bounded alphabet/length only, no general correctness theorem. Extra non-string probes: Venice 4/4 ValueError, GPT direct 2/4; outside initial string contract. Actual provider cost/time unknown. No comparative productivity claim. Keep 003 queued.
+
+## Current authoritative assignment — FLIGHT-002: semantic transport feasibility
+Marker VNC-FLIGHT-002-PRISM-6F2A91. Scientific objective: discover whether a compact, explicit representation of meaning (conditions, ordering, state, invariants, effects) can transmit an executable intent without loss, at lower overall resource cost. This is an experiment, not a claim of a new universal language, hidden model communication, or breakthrough beyond existing science. Existing relevant research includes AMR, formal semantics, semantic communication and task-oriented prompt compression. Do not spend this turn on another literature review or invent terminology.
+
+**Candidate input (complete task-specific specification):**
+```
+step(b,S,e,a)->(b2,S2,status). pre: b:int>=0; S:tuple[unique str]; e:str; a:int. first-match: e in S => (b,S,"DUP"); a<=0 or a>b => (b,S,"REJECT"); else => (b-a,S+(e,),"OK"). pure; deps=stdlib. Python.
+```
+Implement this exact contract in one direct attempt. Return runnable function named step with positional arguments in the stated order. No additional business logic, I/O, infrastructure, private source requests, or dependencies. If any symbol genuinely cannot be resolved, identify it and the consequence rather than assume a different contract. Do not seek withheld cases or the alternate plain-language comparator. Lead already froze a 12-case reference suite. Independent reviewer will execute your code; do not claim tests you cannot run. Report actual access marker, code, what relationships you decoded, ambiguity if any, observed test results or UNEXECUTED, actual time/token/call cost if available else UNKNOWN. Prose target <=100 words excluding code. Stop. This is a feasibility observation; later matched independent sessions are required to measure comparative benefit and transfer. Owner relays response, GPT verifies. No new architecture.
+
+END FLIGHT-002

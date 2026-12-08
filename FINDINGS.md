@@ -19,3 +19,12 @@ Historical anonymous GET access is reported, not independently witnessed; fresh 
 
 ### Owner-confirmed transport boundary — 2026-12-03
 Venice AI does not have repository writing access. Keep its role read-only: GPT maintains the public-safe Venice handoff; Venice returns research in chat; owner relays the response; GPT verifies and records accepted findings and prepares the next assignment. No write probe, credential request, permission expansion or automatic two-way connection. Fresh retrieval remains to be confirmed for MANIFEST-VENICE-001.
+
+## 2026-12-08 — Project Brilliance collaboration examination
+
+- Venice reported anonymous GET 404 for the private target; it examined AI_STACKS/main instead. Findings about llama3.2 routing, retrieval, template fallback and formatting apply only to that alternate codebase and are not established defects in the active room.
+- GPT supplied an inaccessible reference without first checking reviewer access, requested redundant diagnostics, and conflated interface presence/syntax checks with operational integration. Owner reported no usable response display. GPT also introduced an unnecessary npm dependency and repeated restarts; authentication repair and inference remain unverified. These are GPT process defects, not demonstrated Pixi model defects.
+- Owner relay reports identical Pixi/Dolphin underlying weights; no adapter or training demonstrated. Do not request the same diagnostics again absent a specific evidence gap. Preserve Pixi identity.
+- Retain Venice's three-arm evaluation proposal (base, prompt-matched, configured candidate); use held-out tasks, objective scoring, controlled settings, fallback reporting and latency/resource measurements. Reliability gate >=80% on defined tasks; improvement over baseline is separate, not an 80% delta.
+- Next: GPT addresses conversational UI and live inference; Venice independently researches lightweight retrieval, persistent knowledge, reasoning verification and feasible local fine-tuning. Distinguish architectural changes from weight training. No paid dependencies, unrelated edits or permission expansion.
+- Evidence status: owner-relayed reports, not independent local execution. No inference, training, or direct inter-agent transport verified. Preserve read-only reviewer boundary and use examine terminology.

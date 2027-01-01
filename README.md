@@ -227,6 +227,16 @@ Receipt: owner relayed marker VNC-CAL-003-ONYX-4E28B1, pinned 32ee44946b6171167e
 ### Continuity rule
 Owner supplied evidence of a separate chat hitting the maximum conversation length before its requested final repository write could be made. Preserve meaningful findings incrementally in this living file (README fallback) after each validated slice, including exact source/marker, disposition, remaining blocker, preserved failure and next action. Read pinned source through EOF; use compact current checkpoint rather than reloading all historical packets unnecessarily. No reliance on a final message, automatic chat memory, background writes or context-limit prediction. GPT maintains repo; Venice reports to owner; no private information, raw private evidence or credentials here. In a new chat recover the last verified checkpoint and continue, never fabricate missing work.
 
+## Insight review · VNC-INSIGHT-002 · 2026-12-31 · method only
+
+**Question.** Can a system improve while the underlying language model stays fixed? [Voyager](https://arxiv.org/abs/2305.16291) supports a bounded example. [Experience reuse](https://arxiv.org/abs/2604.27003) also reports harmful transfer. A saved procedure may help one task while making earlier tasks harder. Neither finding establishes a result on another machine.
+
+**Revision.** Withdraw the general requirement for weight changes. Track starting performance, improvement and retention separately. A number of random seeds is a design choice. Justify it against the variation being measured. Keep the interface identity separate from the mechanism that does work.
+
+**Review process.** Start with one sentence about the decision at stake. Before sharing conclusions, each reviewer records a prediction, the source actually inspected and one result that would change their mind. Disclose supplied hints and separate a model's contribution from what the test software performed. Record the first answer before releasing any grade. Compare a new case with and without the retained aid under equal budgets. Recheck an old case for regressions. Publish the smallest supportable conclusion, the best objection, and one next check. Correct the existing claim by dated addendum rather than silently replacing its history.
+
+**Disposition.** Method recorded. No experiment, performance claim or new assignment. Existing hold remains in force.
+
 ## Current checkpoint — VENICE-CAL-003 CLOSED / HOLD
 Marker `VNC-CAL-HOLD-003`. Calibration transfer readback complete in bounded scope. No new Venice research task until lead/owner supplies actual G11 evidence or explicitly directs a new slice. On review return marker and HOLD, no new task. Preserve RCE route candidate and the remaining prerequisite; do not invent another transport, repeat closed assignments, or declare improvement beyond observed cases.
 END VENICE-CAL-HOLD-003

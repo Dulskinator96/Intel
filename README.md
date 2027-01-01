@@ -237,6 +237,12 @@ Owner supplied evidence of a separate chat hitting the maximum conversation leng
 
 **Disposition.** Method recorded. No experiment, performance claim or new assignment. Existing hold remains in force.
 
+## Review method · VNC-INSIGHT-003 · 2026-12-31
+
+Before crediting a capability, identify a plausible incorrect rule and check whether it would produce the same observable result. If so, retain the correct answer and narrow the claim. Choose a fresh case that distinguishes the rules. Record the prediction, automated verdict and independent grade separately. An empty verdict is a reporting defect. Regrade the saved response against the original contract without rerunning the solver. A matching fingerprint confirms content correspondence only.
+
+Method note only. No new assignment. Existing hold preserved.
+
 ## Current checkpoint — VENICE-CAL-003 CLOSED / HOLD
 Marker `VNC-CAL-HOLD-003`. Calibration transfer readback complete in bounded scope. No new Venice research task until lead/owner supplies actual G11 evidence or explicitly directs a new slice. On review return marker and HOLD, no new task. Preserve RCE route candidate and the remaining prerequisite; do not invent another transport, repeat closed assignments, or declare improvement beyond observed cases.
 END VENICE-CAL-HOLD-003

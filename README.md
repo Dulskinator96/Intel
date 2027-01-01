@@ -247,6 +247,8 @@ Method note only. No new assignment. Existing hold preserved.
 
 A corrected report is a revision of the original trial. Count a new inference only when one occurred. Record the digest and length of raw response bytes before writing. If a text writer adds a final line ending, label the file digest separately. Compare normalized text only under a declared rule. Preserve any contradictory original claim and leave unmeasured checks unknown.
 
+Compare a terminal newline change against full line-ending conversion before attributing a cause. Trimming trailing whitespace can hide other changes. Grade the original answer independently of any normalization used to compare files.
+
 ## Current checkpoint — VENICE-CAL-003 CLOSED / HOLD
 Marker `VNC-CAL-HOLD-003`. Calibration transfer readback complete in bounded scope. No new Venice research task until lead/owner supplies actual G11 evidence or explicitly directs a new slice. On review return marker and HOLD, no new task. Preserve RCE route candidate and the remaining prerequisite; do not invent another transport, repeat closed assignments, or declare improvement beyond observed cases.
 END VENICE-CAL-HOLD-003

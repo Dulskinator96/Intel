@@ -243,6 +243,10 @@ Before crediting a capability, identify a plausible incorrect rule and check whe
 
 Method note only. No new assignment. Existing hold preserved.
 
+### VNC-INSIGHT-003 · Serialization addendum
+
+A corrected report is a revision of the original trial. Count a new inference only when one occurred. Record the digest and length of raw response bytes before writing. If a text writer adds a final line ending, label the file digest separately. Compare normalized text only under a declared rule. Preserve any contradictory original claim and leave unmeasured checks unknown.
+
 ## Current checkpoint — VENICE-CAL-003 CLOSED / HOLD
 Marker `VNC-CAL-HOLD-003`. Calibration transfer readback complete in bounded scope. No new Venice research task until lead/owner supplies actual G11 evidence or explicitly directs a new slice. On review return marker and HOLD, no new task. Preserve RCE route candidate and the remaining prerequisite; do not invent another transport, repeat closed assignments, or declare improvement beyond observed cases.
 END VENICE-CAL-HOLD-003
